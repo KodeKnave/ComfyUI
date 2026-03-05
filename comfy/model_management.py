@@ -1666,6 +1666,8 @@ def lora_compute_dtype(device):
     return dtype
 
 def synchronize():
+    if cpu_state == CPUState.CPU:
+        return
     if is_intel_xpu():
         torch.xpu.synchronize()
     elif torch.cuda.is_available():
@@ -1673,6 +1675,8 @@ def synchronize():
 
 def soft_empty_cache(force=False):
     global cpu_state
+    if cpu_state == CPUState.CPU:
+        return
     if cpu_state == CPUState.MPS:
         torch.mps.empty_cache()
     elif is_intel_xpu():
