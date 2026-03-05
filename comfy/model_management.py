@@ -1674,6 +1674,8 @@ def synchronize():
         torch.cuda.synchronize()
 
 def soft_empty_cache(force=False):
+    if cpu_mode():
+        return
     global cpu_state
     if cpu_state == CPUState.CPU:
         return
